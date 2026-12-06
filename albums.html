@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}我的相册 · 失主{% endblock %}
+
+{% block content %}
+<h2 class="zen-section-title mb-4">我的相册</h2>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <!-- 上传表单 -->
+    <div class="card p-3 mb-4">
+      <form method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-3 align-items-end">
+        {% csrf_token %}
+        <div class="flex-grow-1" style="min-width:180px;">
+          <label class="form-label small">{{ form.image.label }}</label>
+          {{ form.image }}
+          {% if form.image.errors %}<div class="text-danger small">{{ form.image.errors }}</div>{% endif %}
+        </div>
+        <div class="flex-grow-1" style="min-width:180px;">
+          <label class="form-label small">{{ form.caption.label }}</label>
+          {{ form.caption }}
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">上传照片</button>
+      </form>
+    </div>
+
+    <!-- 照片墙 -->
+    <div class="card p-3 p-md-4">
+      <div class="row g-3">
+        {% for photo in page_obj %}
+          <div class="col-6 col-md-4">
+            <div class="position-relative">
+              <img src="{{ photo.image.url }}" alt="{{ photo.caption }}" class="w-100 d-block"
+                   style="height:160px;object-fit:cover;border-radius:12px;">
+              {% if photo.caption %}
+                <span class="position-absolute bottom-0 start-0 w-100 text-white small px-2 py-1"
+                      style="background:linear-gradient(transparent,rgba(0,0,0,.55));border-radius:0 0 12px 12px;">
+                  {{ photo.caption }}
+                </span>
+              {% endif %}
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-1 px-1">
+              <span class="text-muted" style="font-size:.72rem;">{{ photo.upload_time|date:'m-d' }}</span>
+              <form method="post" action="{% url 'social:album_delete' photo.id %}"
+                    onsubmit="return confirm('确定删除这张照片吗？');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-link p-0" style="font-size:.75rem;">删除</button>
+              </form>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <div class="zen-empty">相册还是空的，上传第一张照片吧。</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

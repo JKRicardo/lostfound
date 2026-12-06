@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 站名统一为「失主」 -->
+  <title>{% block title %}失主 · 校园失物招领{% endblock %}</title>
+  <!-- Bootstrap 5 核心 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- 全站唯一佛系主题：米黄格纹纸 + 深墨绿 + 奶白大圆角 -->
+  <link rel="stylesheet" href="{% static 'css/style-zen.css' %}">
+  <!-- 站点图标 favicon：与导航栏 Logo 同一只「双手合十 + 紧箍」的佛系小猫 -->
+  <link rel="icon" type="image/png" href="{% static 'images/logo_mascot.png' %}">
+</head>
+<body>
+
+<!-- ========== 导航栏 ========== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-primary mb-4">
+  <div class="container">
+    <!-- Logo：双手合十、戴紧箍的佛系小猫 -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'info:index' %}">
+      <img src="{% static 'images/logo_mascot.png' %}" alt="失主" class="zen-logo">
+      <span>
+        <strong>失主</strong>
+        <small class="d-block zen-brand-slogan">失物缘接 · 遇者有心</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="展开导航">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'info:index' %}">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'social:moments' %}">动态广场</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'social:forum' %}">论坛</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'info:search' %}">搜索</a></li>
+        {% if request.user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'info:publish' %}">发布信息</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'info:my_posts' %}">我的发布</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'social:messages' %}">私信</a></li>
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav align-items-lg-center">
+        <!-- 合作联系：点击弹窗展示联系电话 -->
+        <li class="nav-item me-lg-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#contactModal">合作联系</button>
+        </li>
+        {% if request.user.is_authenticated %}
+          <!-- 头像下拉：个人主页 / 我的相册 / 退出 -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="userDropdown"
+               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {% if request.user.profile.avatar %}
+                <img src="{{ request.user.profile.avatar.url }}" alt="头像" class="rounded-circle" style="width:30px;height:30px;object-fit:cover;">
+              {% else %}
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle zen-nav-avatar">
+                  {{ request.user.username|slice:':1'|upper }}
+                </span>
+              {% endif %}
+              {{ request.user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><a class="dropdown-item" href="{% url 'social:profile' user_id=request.user.id %}">个人主页</a></li>
+              <li><a class="dropdown-item" href="{% url 'social:albums' %}">我的相册</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'info:logout' %}">退出</a></li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'info:login' %}">登录</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'info:register' %}">注册</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== 主体内容 ========== -->
+<div class="container pb-5">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'info' %}info{% else %}success{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<!-- ========== 页脚：深墨绿 + 双行文案 ========== -->
+<footer class="bg-primary text-white text-center py-4 mt-5">
+  <div class="container">
+    <p class="mb-1">失主 · 校园失物招领</p>
+    <small class="zen-footer-slogan">慢慢找，不急；该回来的，总会回来。</small>
+  </div>
+</footer>
+
+<!-- ========== 合作联系弹窗 ========== -->
+<div class="modal fade zen-contact-modal" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title zen-serif" id="contactModalLabel">合作联系</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <p class="text-muted small mb-3">商务合作、主题定制，欢迎来电沟通</p>
+        <p class="zen-contact-phone mb-2">
+          <a href="tel:18479053161" class="text-decoration-none">18479053161</a>
+        </p>
+        <p class="text-muted small mb-0">（点击电话号码可直接拨号）</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">我知道了</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

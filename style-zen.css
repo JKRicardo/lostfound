@@ -1,0 +1,493 @@
+/*
+ * 佛系主题 —— 失主（校园失物招领网站）唯一全站主题
+ * 设计语言：米黄格纹纸背景、深墨绿主色、奶白大圆角卡片、暖金点缀、柔和留白
+ * 设计细节：区块标题竖条、胶囊徽章、虚线分隔、嵌套卡片、大数字统计
+ * 适配：电脑与手机全站响应式
+ */
+
+/* ========== 主题色变量：集中管理，便于微调 ========== */
+:root {
+  --zen-primary: #405c4a;        /* 深墨绿：导航文字、按钮、页脚、我方气泡、竖条 */
+  --zen-primary-dark: #334a3a;   /* 主色悬停加深 */
+  --zen-primary-soft: #e8eee5;   /* 浅绿底：标签、头像占位 */
+  --zen-bg: #f7f5ed;             /* 米黄纸底色 */
+  --zen-card: #fdfcf7;           /* 奶白卡片色 */
+  --zen-nested: #faf8f1;         /* 嵌套卡片浅米底 */
+  --zen-border: #e6e1d3;         /* 淡卡其描边 */
+  --zen-text: #3f433c;           /* 正文深灰绿 */
+  --zen-muted: #8a8d80;          /* 次要文字灰绿 */
+  --zen-gold: #c9a26a;           /* 暖金点缀：引用竖线、页脚分隔 */
+  --zen-gold-soft: #f1e7d6;      /* 浅金底 */
+  --zen-pink: #f6e6e3;           /* 浅粉底：寻物标签 */
+  --zen-pink-text: #a35d55;      /* 浅粉标签文字 */
+  --zen-shadow: 0 6px 22px rgba(70, 80, 60, 0.07);   /* 卡片柔和阴影 */
+  --zen-shadow-hover: 0 10px 30px rgba(70, 80, 60, 0.12);
+}
+
+/* ========== 全局：米黄格纹纸背景 ========== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background-color: var(--zen-bg);
+  /* 两层线性渐变交叉形成格纹纸效果，模拟方格笔记本质感 */
+  background-image:
+    linear-gradient(rgba(120, 130, 110, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 130, 110, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--zen-text);
+  letter-spacing: 0.02em;
+}
+/* 选中文字的底色，呼应主题 */
+::selection {
+  background: var(--zen-primary-soft);
+  color: var(--zen-primary);
+}
+/* 链接统一深墨绿，去掉生硬的默认蓝 */
+a {
+  color: var(--zen-primary);
+}
+a:hover {
+  color: var(--zen-primary-dark);
+}
+
+/* ========== 导航栏：浅米白底 + 深绿文字 ========== */
+.navbar.bg-primary {
+  background: #fbf9f2 !important;
+  border-bottom: 1px solid var(--zen-border);
+  box-shadow: 0 2px 10px rgba(70, 80, 60, 0.05);
+}
+.navbar.bg-primary .navbar-brand,
+.navbar.bg-primary .nav-link {
+  color: var(--zen-primary) !important;
+}
+.navbar.bg-primary .nav-link {
+  white-space: nowrap;            /* 防止“动态广场”等被挤成两行 */
+  font-weight: 500;
+  padding-left: 0.9rem !important;
+  padding-right: 0.9rem !important;
+}
+.navbar.bg-primary .nav-link:hover {
+  color: var(--zen-primary-dark) !important;
+}
+.navbar.bg-primary .navbar-toggler {
+  border-color: var(--zen-border);
+}
+.navbar.bg-primary .dropdown-menu {
+  border: 1px solid var(--zen-border);
+  border-radius: 14px;
+  box-shadow: var(--zen-shadow);
+}
+
+/* ========== 品牌区：Logo 与双行站名 ========== */
+.zen-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+.zen-brand-slogan {
+  font-size: 0.62rem;
+  color: var(--zen-muted);
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+.zen-nav-avatar {
+  width: 30px;
+  height: 30px;
+  background: var(--zen-primary-soft);
+  color: var(--zen-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ========== 卡片：奶白大圆角 + 柔和阴影 ========== */
+.card {
+  background: var(--zen-card);
+  border: 1px solid var(--zen-border);
+  border-radius: 18px;
+  box-shadow: var(--zen-shadow);
+}
+.card-header {
+  border-bottom-color: var(--zen-border);
+  background: transparent;
+}
+/* 社交页专用更柔和卡片 */
+.zen-card {
+  border-radius: 20px;
+  border: 1px solid var(--zen-border);
+  box-shadow: var(--zen-shadow);
+}
+/* 嵌套卡片：浅米底，用于动态、列表内部 */
+.zen-nested {
+  background: var(--zen-nested);
+  border: 1px solid var(--zen-border);
+  border-radius: 16px;
+}
+
+/* ========== 区块标题：左侧深绿竖条 ========== */
+.zen-section-title {
+  position: relative;
+  padding-left: 15px;
+  font-weight: 600;
+  color: var(--zen-primary);
+}
+.zen-section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 1.15em;
+  background: var(--zen-primary);
+  border-radius: 3px;
+}
+
+/* ========== 衬线标题：书卷气 ========== */
+.zen-serif {
+  font-family: Georgia, "Songti SC", "SimSun", serif;
+  color: var(--zen-primary);
+  font-weight: 600;
+}
+.zen-page-head {
+  padding: 0.5rem 0 1rem;
+}
+.zen-page-head h2 {
+  letter-spacing: 0.15em;
+}
+
+/* ========== 个人主页横幅 ========== */
+.zen-banner {
+  position: relative;
+  height: 230px;
+  border-radius: 20px 20px 0 0;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+/* 横幅右上角的佛系小猫 */
+.zen-banner-logo {
+  position: absolute;
+  right: 26px;
+  bottom: 14px;
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(60, 50, 30, 0.25));
+}
+
+/* ========== 签名引用块：左侧暖金竖线 ========== */
+.zen-quote {
+  border-left: 3px solid var(--zen-gold);
+  padding: 2px 0 2px 14px;
+  color: var(--zen-text);
+  margin: 0;
+}
+
+/* ========== 大数字统计 ========== */
+.zen-stat-num {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--zen-primary);
+  line-height: 1.2;
+  font-family: Georgia, "Songti SC", serif;
+}
+.zen-stat-label {
+  font-size: 0.78rem;
+  color: var(--zen-muted);
+}
+
+/* ========== 字母头像占位 ========== */
+.zen-avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--zen-primary-soft);
+  color: var(--zen-primary);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ========== 按钮：墨绿胶囊 ========== */
+.btn-primary,
+.btn-outline-primary {
+  background-color: var(--zen-primary);
+  border-color: var(--zen-primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--zen-primary-dark);
+  border-color: var(--zen-primary-dark);
+  color: #fff;
+}
+/* 描边按钮：浅底深绿边胶囊 */
+.btn-outline-secondary {
+  color: var(--zen-primary);
+  border-color: var(--zen-border);
+  background: var(--zen-card);
+  border-radius: 999px;
+  padding: 0.5rem 1.3rem;
+}
+.btn-outline-secondary:hover {
+  background-color: var(--zen-primary-soft);
+  color: var(--zen-primary);
+  border-color: var(--zen-primary);
+}
+/* 次级实心按钮统一为柔和灰绿 */
+.btn-secondary {
+  background-color: #d8d6cc;
+  border-color: #d8d6cc;
+  color: var(--zen-text);
+  border-radius: 999px;
+}
+.btn-secondary:hover {
+  background-color: #c9c7bc;
+  border-color: #c9c7bc;
+  color: var(--zen-text);
+}
+/* 链接型按钮去掉默认蓝 */
+.btn-link {
+  color: var(--zen-primary);
+}
+.btn-link:hover {
+  color: var(--zen-primary-dark);
+}
+
+/* ========== 徽章：全部统一为低饱和胶囊 ========== */
+.badge {
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 0.45em 0.85em;
+}
+.badge.bg-primary {
+  background-color: var(--zen-primary-soft) !important;
+  color: var(--zen-primary) !important;
+}
+.badge.bg-secondary {
+  background-color: #eeece4 !important;
+  color: var(--zen-muted) !important;
+}
+.badge.bg-danger,
+.badge.bg-danger-subtle {
+  background-color: var(--zen-pink) !important;
+  color: var(--zen-pink-text) !important;
+}
+.badge.bg-warning {
+  background-color: var(--zen-gold-soft) !important;
+  color: #96744a !important;
+}
+.badge.bg-success {
+  background-color: #dde8d8 !important;
+  color: #4a6b4c !important;
+}
+.badge.bg-info {
+  background-color: #e6ebe8 !important;
+  color: #5a7268 !important;
+}
+/* 酬谢说明红色文字统一为柔和暗红 */
+.text-danger {
+  color: var(--zen-pink-text) !important;
+}
+
+/* ========== 虚线分隔 ========== */
+.zen-dashed {
+  border: 0;
+  border-top: 1px dashed var(--zen-border);
+}
+
+/* ========== 表格：淡卡其分隔线 ========== */
+.table > :not(caption) > * > * {
+  border-color: var(--zen-border);
+}
+.table-bordered {
+  border-color: var(--zen-border);
+}
+.table th {
+  color: var(--zen-primary);
+}
+
+/* ========== 表单控件：浅底 + 柔和描边 ========== */
+.form-control,
+.form-select {
+  border-color: var(--zen-border);
+  border-radius: 12px;
+  background-color: #fffefa;
+  padding: 0.55rem 0.85rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--zen-primary);
+  box-shadow: 0 0 0 3px rgba(64, 92, 74, 0.13);
+  background-color: #fff;
+}
+.form-label {
+  color: var(--zen-text);
+  font-weight: 500;
+}
+.form-text {
+  color: var(--zen-muted);
+}
+
+/* ========== 消息提示框：圆角柔和，去掉默认蓝 ========== */
+.alert {
+  border-radius: 14px;
+  border: 1px solid var(--zen-border);
+}
+.alert-info {
+  background-color: var(--zen-primary-soft);
+  color: var(--zen-primary);
+  border-color: #d6e0d2;
+}
+.alert-success {
+  background-color: #eef3ea;
+  color: var(--zen-primary);
+  border-color: #d6e0d2;
+}
+.alert-danger {
+  background-color: var(--zen-pink);
+  color: var(--zen-pink-text);
+  border-color: #ecd3ce;
+}
+
+/* ========== 空状态：居中柔和 ========== */
+.zen-empty {
+  text-align: center;
+  color: var(--zen-muted);
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--zen-border);
+  border-radius: 16px;
+  background: rgba(253, 252, 247, 0.6);
+}
+.zen-empty img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* ========== 分页：墨绿胶囊 ========== */
+.pagination .page-link {
+  color: var(--zen-primary);
+  border-color: var(--zen-border);
+  border-radius: 10px !important;
+  margin: 0 3px;
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--zen-primary);
+  border-color: var(--zen-primary);
+  color: #fff;
+}
+.pagination .page-item.disabled .page-link {
+  color: var(--zen-muted);
+  background: var(--zen-card);
+}
+
+/* ========== 合作联系弹窗 ========== */
+.zen-contact-modal .modal-content {
+  border: 1px solid var(--zen-border);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.zen-contact-modal .modal-header {
+  border-bottom: 1px solid var(--zen-border);
+  background: var(--zen-nested);
+  color: var(--zen-primary);
+}
+.zen-contact-phone {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--zen-primary);
+  font-family: Georgia, "Songti SC", serif;
+}
+
+/* ========== 私信聊天页：气泡 ========== */
+.zen-bubble-mine {
+  background: var(--zen-primary);
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+  line-height: 1.6;
+}
+.zen-bubble-other {
+  background: #fff;
+  color: var(--zen-text);
+  border: 1px solid var(--zen-border);
+  border-radius: 16px 16px 16px 4px;
+  line-height: 1.6;
+}
+.zen-chat-form {
+  border-top: 1px solid var(--zen-border);
+  padding: 1rem;
+  background: #fbfaf5;
+  border-radius: 0 0 20px 20px;
+}
+.zen-chat-form textarea {
+  border-radius: 12px;
+  background: #fff;
+  resize: none;
+  min-height: 48px;
+}
+.zen-send-btn {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--zen-primary);
+  color: #fff;
+  font-size: 1.1rem;
+  transition: background 0.2s, transform 0.2s;
+}
+.zen-send-btn:hover {
+  background: var(--zen-primary-dark);
+  transform: scale(1.05);
+}
+.zen-round-btn {
+  border-radius: 50% !important;
+  padding: 0.25rem 0.65rem !important;
+}
+.zen-conv-item:hover {
+  background: var(--zen-primary-soft);
+}
+
+/* ========== 页脚：深墨绿 + 暖金顶边 ========== */
+footer.bg-primary {
+  background: var(--zen-primary) !important;
+  border-top: 3px solid var(--zen-gold);
+}
+footer.bg-primary a {
+  color: #d6e0d2;
+}
+.zen-footer-slogan {
+  color: #c8d3c5;
+  letter-spacing: 0.12em;
+}
+
+/* ========== 响应式：手机端 ========== */
+@media (max-width: 768px) {
+  .zen-banner {
+    height: 170px;
+  }
+  .zen-banner-logo {
+    width: 84px;
+    height: 84px;
+    right: 14px;
+  }
+  .zen-stat-num {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 576px) {
+  body {
+    background-size: 20px 20px;
+  }
+  .card,
+  .zen-card {
+    border-radius: 14px;
+  }
+  .zen-contact-phone {
+    font-size: 1.45rem;
+  }
+}

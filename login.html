@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}用户登录{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white"><h3 class="mb-0">用户登录</h3></div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          <!-- 保留登录前想访问的页面，登录完成后跳回 -->
+          {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+          <div class="mb-3">
+            <label for="username" class="form-label">用户名</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">密码</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">登录</button>
+        </form>
+        <p class="mt-3 text-center text-muted">
+          还没有账号？<a href="{% url 'info:register' %}">立即注册</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

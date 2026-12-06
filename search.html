@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}搜索筛选 · 失主{% endblock %}
+
+{% block content %}
+<h2 class="zen-section-title mb-4">搜索与筛选</h2>
+
+<!-- 搜索表单：GET 提交，便于分享筛选结果链接 -->
+<form method="get" action="{% url 'info:search' %}" class="card p-3 p-md-4 mb-4">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label for="keyword" class="form-label">关键词</label>
+      <input type="text" class="form-control" id="keyword" name="keyword"
+             value="{{ keyword }}" placeholder="搜索标题或描述">
+    </div>
+    <div class="col-md-3">
+      <label for="category" class="form-label">物品分类</label>
+      <select class="form-select" id="category" name="category">
+        <option value="">全部</option>
+        {% for value, label in category_choices %}
+          <option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label for="item_type" class="form-label">信息类型</label>
+      <select class="form-select" id="item_type" name="item_type">
+        <option value="">全部</option>
+        {% for value, label in type_choices %}
+          <option value="{{ value }}" {% if value == item_type %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary w-100">搜索</button>
+    </div>
+  </div>
+</form>
+
+<!-- 结果列表 -->
+<p class="text-muted small">共找到 {{ page_obj.paginator.count }} 条结果</p>
+{% for item in page_obj %}
+  {% include 'info/_item_card.html' %}
+{% empty %}
+  <div class="zen-empty">没有符合条件的信息，换个关键词试试吧。</div>
+{% endfor %}
+
+{% include 'info/_pagination.html' %}
+{% endblock %}

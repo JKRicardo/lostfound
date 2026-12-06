@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · 失主{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    <div class="card p-3 p-md-4 mb-4">
+      <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+        <span class="badge bg-primary">{{ post.get_category_display }}</span>
+        <span class="small text-muted">{{ post.author.username }} · {{ post.created_at|date:'Y-m-d H:i' }}</span>
+      </div>
+      <h3 class="zen-serif mb-3">{{ post.title }}</h3>
+      <div class="mb-4">{{ post.content|linebreaksbr }}</div>
+
+      <h5 class="zen-section-title mb-3">回复（{{ post.comments.count }}）</h5>
+      {% for comment in post.comments.all %}
+        <div class="border-bottom py-2">
+          <strong class="small">{{ comment.author.username }}</strong>
+          <span class="small text-muted">{{ comment.created_at|date:'m-d H:i' }}</span>
+          <div>{{ comment.content|linebreaksbr }}</div>
+        </div>
+      {% empty %}
+        <p class="text-muted small">还没有回复，来抢沙发吧。</p>
+      {% endfor %}
+
+      {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'social:forum_reply' post.id %}" class="mt-4">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-2">
+              {{ field }}
+              {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary btn-sm">发表回复</button>
+        </form>
+      {% else %}
+        <div class="mt-4">
+          <a href="{% url 'info:login' %}" class="btn btn-outline-secondary btn-sm">登录后回复</a>
+        </div>
+      {% endif %}
+    </div>
+    <a href="{% url 'social:forum' %}" class="btn btn-outline-secondary btn-sm">返回论坛</a>
+  </div>
+</div>
+{% endblock %}

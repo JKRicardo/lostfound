@@ -1,0 +1,39 @@
+<!-- 单条失物招领信息卡片（首页/搜索/我的发布复用） -->
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <!-- 标题 -->
+      <h5 class="card-title mb-1">
+        <a href="{% url 'info:detail' item.id %}" class="text-decoration-none">{{ item.title }}</a>
+      </h5>
+      <!-- 酬谢高亮：悬赏金额非空时用柔和红徽章醒目显示 -->
+      {% if item.reward_amount %}
+        <span class="badge bg-danger fs-6">悬赏 ¥{{ item.reward_amount }}</span>
+      {% endif %}
+    </div>
+
+    <!-- 分类、类型、状态徽章（颜色由佛系主题统一覆盖） -->
+    <div class="mb-2 d-flex flex-wrap gap-2 align-items-center">
+      <span class="badge bg-secondary">{{ item.get_category_display }}</span>
+      <span class="badge {% if item.item_type == 'lost' %}bg-warning{% else %}bg-success{% endif %}">
+        {{ item.get_item_type_display }}
+      </span>
+      <span class="badge {% if item.status == 'claimed' %}bg-secondary{% else %}bg-primary{% endif %}">
+        {{ item.get_status_display }}
+      </span>
+      <!-- 有酬谢说明时一并展示 -->
+      {% if item.reward_description %}
+        <span class="small">{{ item.reward_description }}</span>
+      {% endif %}
+    </div>
+
+    <!-- 描述摘要 -->
+    <p class="card-text text-muted">{{ item.description|truncatechars:80 }}</p>
+
+    <!-- 地点与时间 -->
+    <div class="d-flex justify-content-between flex-wrap text-muted small gap-2">
+      <span>地点：{{ item.location }}</span>
+      <span>{{ item.publish_time|date:"Y-m-d H:i" }}</span>
+    </div>
+  </div>
+</div>

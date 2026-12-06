@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}私信 · 失主{% endblock %}
+
+{% block content %}
+<h2 class="zen-section-title mb-4">私信</h2>
+
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="card p-2">
+      {% for partner, last in conversations %}
+        <a href="{% url 'social:chat' user_id=partner.id %}"
+           class="d-flex align-items-center gap-3 text-decoration-none p-3 rounded zen-conv-item">
+          {% if partner.profile.avatar %}
+            <img src="{{ partner.profile.avatar.url }}" class="rounded-circle"
+                 style="width:46px;height:46px;object-fit:cover;" alt="头像">
+          {% else %}
+            <span class="zen-avatar rounded-circle d-inline-flex align-items-center justify-content-center"
+                  style="width:46px;height:46px;">
+              {{ partner.username|slice:':1'|upper }}
+            </span>
+          {% endif %}
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{{ partner.username }}</div>
+            <div class="small text-muted text-truncate" style="max-width:60vw;">{{ last.content }}</div>
+          </div>
+          <div class="small text-muted">{{ last.created_at|date:'m-d H:i' }}</div>
+        </a>
+      {% empty %}
+        <div class="zen-empty">还没有私信，去别人的主页打个招呼吧。</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

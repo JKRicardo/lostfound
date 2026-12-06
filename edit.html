@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}编辑信息{% endblock %}
+
+{% block content %}
+<h2 class="zen-section-title mb-4">编辑信息：{{ item.title }}</h2>
+<div class="card">
+  <div class="card-body">
+    <!-- 同样需要 enctype 支持图片更新 -->
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}
+            <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">保存修改</button>
+      <a href="{% url 'info:detail' item.id %}" class="btn btn-secondary">取消</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
